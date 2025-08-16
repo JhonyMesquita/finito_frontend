@@ -1,0 +1,29 @@
+mutation Login($loginInput: LoginInput!) {
+  login(loginInput: $loginInput) {
+    user {
+      id
+      name
+      email
+      active
+    }
+    accessToken
+    refreshToken
+  }
+}
+
+mutation RefreshToken($refreshTokenInput: RefreshTokenInput!) {
+  refreshToken(refreshTokenInput: $refreshTokenInput) {
+    user {
+      id
+      name
+      email
+      active
+    }
+    accessToken
+    refreshToken
+  }
+}
+
+mutation Logout($refreshToken: String!) {
+  logout(refreshToken: $refreshToken)
+}
